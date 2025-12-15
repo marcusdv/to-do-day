@@ -48,3 +48,32 @@ export interface EstatisticasDoUsuario {
   totalTarefasCriadas: number; // Contador global de todas as tarefas já criadas
   totalTarefasConcluidas: number; // Contador global de todas as tarefas concluídas
 }
+
+/**
+ * Interface para registrar dias que foram oficialmente concluídos
+ * Usado para histórico e estatísticas detalhadas
+ * Cada entrada representa um dia que o usuário finalizou suas tarefas
+ */
+export interface DiaConcluido {
+  id: string; // ID único do dia concluído
+  data: string; // Data no formato "2025-08-21"
+  concluidoEm: string; // Timestamp completo de quando foi concluído
+  totalTarefas: number; // Quantas tarefas existiam no dia
+  tarefasConcluidas: number; // Quantas foram concluídas
+  progresso: number; // Percentual de conclusão (ex: 85)
+  tempoGasto?: string; // Tempo que levou para concluir (ex: "9h 35m")
+}
+
+
+
+/**
+ * Interface para estatística de streak
+ * Controla sequências de dias consecutivos concluidos
+ */
+
+export interface EstatisticasStreak {
+  streakAtual: number; // Dias consecutivos atuais
+  melhorStreak: number; // Maior sequência já alcançada
+  totalDiasConcluidos: number; // Total de dias concluídos historicamente
+  ultimaAtualizacao: string; // Última vez que foi atualizado
+}

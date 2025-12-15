@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Lista de Tarefas",
+  title: "É Pra Hoje!",
   description: "Gerencie suas tarefas de forma simples e eficiente",
 };
 

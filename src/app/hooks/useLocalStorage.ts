@@ -110,6 +110,6 @@ export function useLocalStorage<T>(key: string, defaultValue: T) {
     }
   };
 
-  // Retorna tupla no formato [valor, setter] como useState
+  // Retorna no formato [valor, setter] como useState
   return [value, setStoredValue, removeStoredValue] as const;
 }

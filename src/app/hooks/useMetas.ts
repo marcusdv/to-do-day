@@ -1,4 +1,3 @@
-import { useTasks } from "./useTasks";
 import { Tarefa } from "../types";
 
 /**
@@ -44,32 +43,7 @@ export function useMetas(tarefas: Tarefa[], metaPercentual: number = 80) {
     return faltam;
   };
 
-  const getMensagemMotivacional = () => {
-    const progresso = calcularProgresso(tarefas);
-    const todasAltasConcluidas = todasPrioridadeAltaConcluidas();
-    
-    // Se não atingiu 80% ainda
-    if (progresso < metaPercentual) {
-      if (progresso === 0) return "🚀 Vamos começar o dia!";
-      if (progresso < 25) return "💪 Você consegue! Continue assim!";
-      if (progresso < 50) return "⚡ Bom ritmo! Não pare agora!";
-      if (progresso < 75) return "🔥 Quase lá! Você está indo bem!";
-      return "🎯 Quase batendo a meta!";
-    }
-    
-    // Se atingiu 80% mas ainda tem prioridades altas pendentes
-    if (progresso >= metaPercentual && !todasAltasConcluidas) {
-      return "🟡 Atingiu 80%, mas ainda há tarefas ALTA pendentes!";
-    }
-    
-    // Se atingiu 80% E todas as altas estão concluídas
-    if (progresso >= metaPercentual && todasAltasConcluidas) {
-      if (progresso === 100) return "👑 PERFEITO! Dia 100% concluído!";
-      return "🎉 PARABÉNS! Meta completa atingida!";
-    }
-    
-    return "📈 Continue o ótimo trabalho!";
-  };
+
 
   /**
    * Verifica se a meta de tarefas concluídas foi atingida
@@ -88,7 +62,6 @@ export function useMetas(tarefas: Tarefa[], metaPercentual: number = 80) {
 
   return {
     calcularProgresso,
-    getMensagemMotivacional,
     tarefasParaMeta,
     getMetaAtingida,
     // Adicionar informações úteis sobre prioridades altas
